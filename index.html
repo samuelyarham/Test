@@ -4,43 +4,56 @@
 <title>Band</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef1f4;--ink:#14212e;--mute:#5d6b79;--line:#c9d1d9;--red:#c92f45;--blue:#1769aa}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1821;--ink:#e8eef3;--mute:#93a2b0;--line:#2b3b4a;--red:#ff6b7d;--blue:#66b7f0}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 18px 40px}
-h2{font-size:1.1rem;margin:28px 0 8px;border-top:1px solid var(--line);padding-top:16px}
-button,select{font:inherit;font-weight:600;padding:10px 14px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink)}
+:root{color-scheme:light;--bg:#eef0f6;--card:#fff;--ink:#171c2c;--mute:#646c80;--line:#e1e4ee;--red:#d6335a;--blue:#3b5bdb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c0f1a;--card:#171c2b;--ink:#eef0f8;--mute:#959db3;--line:#272e42;--red:#ff6e8d;--blue:#7f9bff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 40px)}
+section{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 2px 10px #0000000d}
+h2{font-size:1.15rem;margin:0 0 12px}
+button,select{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:99px;background:var(--line);color:var(--ink)}
+#connect{background:var(--blue);color:var(--card)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-#bpm{font-size:6rem;font-weight:600;color:var(--red);line-height:1}
+#bpm{font-size:6rem;font-weight:600;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
 .m{color:var(--mute)}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
-dd{margin:0;font-size:2rem;font-weight:600}
-svg{width:100%;height:130px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+dl>div{background:var(--bg);border-radius:14px;padding:10px 12px}
+dt{font-size:.9rem}dd{margin:0;font-size:1.8rem;font-weight:600}
+ul{margin:0;padding-left:18px}li{margin-bottom:8px}
+svg{width:100%;height:130px}rect{rx:2px}
 </style></head><body><main>
 <div class="row"><span id="status" class="m">Not connected</span><button id="connect">Connect band</button></div>
-<p><span id="bpm">––</span> bpm</p>
+<section style="text-align:center"><p><span id="bpm">––</span> bpm</p>
 <div class="row" style="justify-content:flex-start"><button data-a="live">Start live heart rate</button><button data-a="spo">Measure oxygen</button></div>
-<h2>Your day</h2>
+</section>
+<section><h2>Your day</h2>
 <dl><div><dt class="m">Readiness</dt><dd id="ready">–</dd></div><div><dt class="m">Training load</dt><dd id="load">–</dd></div>
 <div><dt class="m">Sleep score</dt><dd id="sscore">–</dd></div><div><dt class="m">Asleep</dt><dd id="slept">–</dd></div>
 <div><dt class="m">Resting heart rate</dt><dd id="rest">–</dd></div><div><dt class="m">HRV, ms</dt><dd id="hrv">–</dd></div>
 <div><dt class="m">Stress</dt><dd id="stress">–</dd></div><div><dt class="m">VO2 max estimate</dt><dd id="vo2">–</dd></div>
-<div><dt class="m">Overnight oxygen, %</dt><dd id="night">–</dd></div><div><dt class="m">Step goal reached</dt><dd id="goalp">–</dd></div></dl>
+<div><dt class="m">Overnight oxygen, %</dt><dd id="night">–</dd></div></dl>
 <p class="m" id="why">Sync to calculate. Scores are rough estimates.</p>
 <p class="m" id="stages"></p><p class="m" id="zones"></p>
-<label>Daily step goal <input id="goal" type="number" inputmode="numeric" style="font:inherit;width:7em"></label>
-<h2>Today</h2>
+</section>
+<section><h2>Today</h2>
 <dl><div><dt class="m">Steps</dt><dd id="steps">–</dd></div><div><dt class="m">Distance, km</dt><dd id="km">–</dd></div>
 <div><dt class="m">Calories, kcal</dt><dd id="kcal">–</dd></div><div><dt class="m">Active minutes</dt><dd id="mins">–</dd></div></dl>
-<h2>Heart rate today</h2><div id="hrc" class="m">Connect to load.</div>
-<h2>Blood oxygen today</h2><div id="o2c" class="m">Connect to load.</div>
-<h2>Trends</h2><div id="avg" class="m">Builds up each time you sync.</div><div id="daysc" class="m"></div>
-<h2>Band</h2>
+</section>
+<section><h2>Heart rate today</h2><div id="hrc" class="m">Connect to load.</div>
+</section>
+<section><h2>Blood oxygen today</h2><div id="o2c" class="m">Connect to load.</div>
+</section>
+<section><h2>Insights</h2><ul id="ins"><li class="m">Sync a few days to see patterns.</li></ul>
+</section>
+<section><h2>History</h2><select id="range"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select>
+<div id="hist" class="m">Builds up each time you sync.</div>
+</section>
+<section><h2>Band</h2>
 <div class="row" style="justify-content:flex-start"><button data-a="sync">Sync now</button><button data-a="find">Buzz band</button><button data-a="track">Turn on background tracking</button>
 <label>Heart rate every <select id="int"><option value="">choose</option><option value="5">5 min</option><option value="10">10 min</option><option value="30">30 min</option></select></label>
 <button data-a="csv">Export CSV</button></div>
-<p class="m">Not a medical device.</p>
-</main><script>
+
+</section>
+<p class="m">Not a medical device.</p></main><script>
 const $=id=>document.getElementById(id),S='6e40fff0-b5a3-f393-e0a9-e50e24dcca9e',L='de5bf728-d711-4e47-af26-65e3012a5dc7';
 let cmd,big,wait=null,q=Promise.resolve(),newHR=false,live=0,hr=[],o2=[];
 const say=t=>$('status').textContent=t,bcd=n=>(n/10|0)*16+n%10;
@@ -72,7 +85,7 @@ async function connect(){
  if(!bt)return say('No Bluetooth. Turn on the WebBLE extension, or use Bluefy.');
  try{say('Choosing band…');
  const dev=await bt.requestDevice({filters:[{namePrefix:'H59'}],optionalServices:[S,L]});
- dev.addEventListener('gattserverdisconnected',()=>{live=0;clearInterval(beat);say('Disconnected')});
+ dev.addEventListener('gattserverdisconnected',()=>{live=0;clearInterval(beat);document.querySelector('[data-a=live]').textContent='Start live heart rate';say('Disconnected')});
  say('Connecting…');const g=await dev.gatt.connect();
  const s=await g.getPrimaryService(S),l=await g.getPrimaryService(L);
  const listen=async(svc,id,fn)=>{const c=await svc.getCharacteristic(id);await c.startNotifications();c.addEventListener('characteristicvaluechanged',fn)};
@@ -83,6 +96,7 @@ async function connect(){
  const n=new Date();
  await get(1,[...[n.getFullYear()%100,n.getMonth()+1,n.getDate(),n.getHours(),n.getMinutes(),n.getSeconds()].map(bcd),1,((-n.getTimezoneOffset()/60+24)%24)*2+1]);
  await get(60,[],p=>(newHR=!!(p[7]&8),true));
+ if(!live)await actions.live(document.querySelector('[data-a=live]'));
  await sync();
  }catch(e){say(e.message)}}
 
@@ -142,19 +156,31 @@ function show(){const k=new Date().toLocaleDateString('en-CA'),r=days[k]||{};
  $('slept').textContent=r.sleep?`${Math.floor(r.sleep/60)}h ${r.sleep%60}m`:'–';
  $('stages').textContent=r.stages?`Deep ${r.stages[0]}m, REM ${r.stages[1]}m, light ${r.stages[2]}m, awake ${r.stages[3]}m`:'';
  $('zones').textContent=r.zones?`Minutes by heart rate: 100–119: ${r.zones[0]}, 120–139: ${r.zones[1]}, 140–159: ${r.zones[2]}, 160+: ${r.zones[3]}`:'';
- const goal=+$('goal').value;$('goalp').textContent=r.steps!=null&&goal?Math.round(r.steps/goal*100)+'%':'–';
  const past=Object.entries(days).filter(x=>x[0]<k).sort().slice(-14).map(x=>x[1]),base=f=>{const a=past.map(x=>x[f]).filter(Boolean);return a.length>2?mean(a):null};
  const parts=[],br=base('rest'),bh=base('hrv');
  if(r.rest&&br)parts.push(clamp(70-(r.rest-br)*6));if(r.hrv&&bh)parts.push(clamp(70+(r.hrv/bh-1)*100));if(r.sscore)parts.push(r.sscore);
  $('ready').textContent=(br||bh)&&parts.length?Math.round(mean(parts)):'–';
  $('why').textContent=br||bh?'Compared with your last 2 weeks. Scores are rough estimates.':'Readiness needs 3 earlier days of data.'}
 function draw(){chart('hrc',hr,'--red','bpm');chart('o2c',o2,'--blue','%');show();
- const all=Object.entries(days).sort(),avg=(f,n)=>{const v=mean(all.slice(-n).map(x=>x[1][f]).filter(x=>x!=null));return v==null?'–':Math.round(v)};
- if(!all.length)return;
- $('avg').innerHTML=[['Steps','steps'],['Resting HR','rest'],['HRV','hrv'],['Sleep, min','sleep'],['Sleep score','sscore'],['Stress','stress'],['VO2 max','vo2']]
-  .map(([t,f])=>`<div class="row"><span>${t}</span><span>7 days: ${avg(f,7)} · 30 days: ${avg(f,30)}</span></div>`).join('');
- const d=all.filter(x=>x[1].steps!=null).slice(-7),m=Math.max(...d.map(x=>x[1].steps),1);
- $('daysc').innerHTML=d.map(([k,v])=>`<div>${k.slice(5).split('-').reverse().join('/')}: ${v.steps.toLocaleString()} steps<div style="height:8px;width:${v.steps/m*100}%;background:var(--ink)"></div></div>`).join('')}
+ trends()}
+
+function trends(){const n=+$('range').value,keys=[...Array(n)].map((_,i)=>key(n-1-i)),short=k=>k.slice(8)+'/'+k.slice(5,7);
+ $('hist').innerHTML=[['Steps','steps'],['Sleep, hours','sleep',60],['Sleep score','sscore'],['Resting heart rate','rest'],['HRV, ms','hrv'],['Stress','stress'],['Training load','load'],['Overnight oxygen, %','night']].map(([t,f,div=1])=>{
+  const v=keys.map(k=>days[k]?.[f]==null?null:days[k][f]/div),a=v.filter(x=>x!=null);
+  if(!a.length)return'';
+  const top=Math.max(...a,1),w=240/n,fmt=x=>(+x.toFixed(div>1?1:0)).toLocaleString();
+  return`<p>${t}: average ${fmt(mean(a))}, best or highest ${fmt(top)}</p><svg viewBox="0 0 240 70" preserveAspectRatio="none" style="height:80px">${v.map((x,i)=>x==null?'':`<rect x="${i*w+1}" y="${70-x/top*68}" width="${w-2}" height="${x/top*68}" fill="var(--blue)"><title>${short(keys[i])}: ${fmt(x)}</title></rect>`).join('')}</svg><div class="row"><span>${short(keys[0])}</span><span>${short(keys[n-1])}</span></div>`}).join('')||'No history yet.';
+ insights()}
+
+// last 7 complete days against the 7 before; today is left out because it isn't over
+function insights(){const get7=(f,from)=>{const a=[...Array(7)].map((_,i)=>days[key(from+i)]?.[f]).filter(x=>x!=null);return a.length>=3?mean(a):null},out=[];
+ for(const[t,f,unit,min]of[['Daily steps','steps','',500],['Sleep','sleep',' min',15],['Resting heart rate','rest',' bpm',2],['HRV','hrv',' ms',3],['Stress','stress','',5]]){
+  const now=get7(f,1),was=get7(f,8);if(now==null)continue;
+  if(was==null)out.push(`${t} averaged ${Math.round(now).toLocaleString()}${unit} over the last week.`);
+  else{const d=Math.round(now-was);out.push(Math.abs(d)<min?`${t} is steady.`:`${t} is ${d>0?'up':'down'} ${Math.abs(d).toLocaleString()}${unit} on the week before.`)}}
+ const all=Object.entries(days),long=all.filter(x=>x[1].sleep>=420&&x[1].hrv).map(x=>x[1].hrv),short=all.filter(x=>x[1].sleep<420&&x[1].hrv).map(x=>x[1].hrv);
+ if(long.length>=4&&short.length>=4)out.push(`HRV averages ${Math.round(mean(long))} ms after 7+ hours’ sleep, ${Math.round(mean(short))} ms after less.`);
+ if(out.length)$('ins').innerHTML=out.map(t=>`<li>${t}</li>`).join('')}
 
 let beat;
 const actions={
@@ -170,8 +196,7 @@ const actions={
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='band.csv';a.click()}
 };
 $('connect').onclick=connect;
-try{$('goal').value=localStorage.goal||10000}catch(e){}
-$('goal').onchange=e=>{try{localStorage.goal=e.target.value}catch(x){}show()};
+$('range').onchange=trends;
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
  if(!cmd&&a!=='csv')return say('Connect the band first');
  try{await actions[a](b)}catch(e){if(e)say(e.message)}});
